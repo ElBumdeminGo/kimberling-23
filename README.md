@@ -6,20 +6,20 @@ A proposed solution to [Clark Kimberling’s Problem 23, *Special Numbers*](http
 
 ## Which numbers qualify?
 
-Given a real number $r$, form $\lfloor r\rfloor,\lfloor 2r\rfloor,\lfloor 3r\rfloor,\ldots$. We want an infinite subsequence whose values satisfy a homogeneous linear recurrence with constant coefficients. The indices can be any strictly increasing positive integers.
+Given a real number $`r`$, form $`\lfloor r\rfloor,\lfloor 2r\rfloor,\lfloor 3r\rfloor,\ldots`$. We want an infinite subsequence whose values satisfy a homogeneous linear recurrence with constant coefficients. The indices can be any strictly increasing positive integers.
 
-All rationals and all of $[-1,1]$ qualify. For the rest, the paper gives two equivalent descriptions.
+All rationals and all of $`[-1,1]`$ qualify. For the rest, the paper gives two equivalent descriptions.
 
-- **A generator using rational numbers.** Choose a finite seed as in Section 5 and feed the decoder any string of symbols from its finite alphabet. After $N$ steps it encloses a number $t$ in an interval of width at most $2^{-N}$. The numbers $\pm 1/t$ obtained this way are exactly the qualifying slopes outside $[-1,1]$.
+- **A generator using rational numbers.** Choose a finite seed as in Section 5 and feed the decoder any string of symbols from its finite alphabet. After $`N`$ steps it encloses a number $`t`$ in an interval of width at most $`2^{-N}`$. The numbers $`\pm 1/t`$ obtained this way are exactly the qualifying slopes outside $`[-1,1]`$.
 - **A series with an algebraic base.** Section 2 gives a formula using bounded integer digits. The test for the digits involves integer polynomials and does not use the slope being classified.
 
-These descriptions generate the entire set. They do not decide membership from a finite decimal expansion. On every open interval outside $[-1,1]$, the qualifying set has measure zero and Hausdorff dimension one. Section 7 constructs two Liouville numbers, one on each side of the classification.
+These descriptions generate the entire set. They do not decide membership from a finite decimal expansion. On every open interval outside $`[-1,1]`$, the qualifying set has measure zero and Hausdorff dimension one. Section 7 constructs two Liouville numbers, one on each side of the classification.
 
 ## The main idea
 
-For $r>1$ write $t=1/r$. A value $m$ occurs at index $k$ precisely when $0\leq k-tm<t$. If a polynomial annihilates the values $m$, applying it to the errors $k-tm$ leaves a bounded sequence of integers. Those integers record how the indices depart from the recurrence. The proof reconstructs the slope from them and explains why the indices increase. Rational endpoints are handled separately.
+For $`r>1`$ write $`t=1/r`$. A value $`m`$ occurs at index $`k`$ precisely when $`0\leq k-tm<t`$. If a polynomial annihilates the values $`m`$, applying it to the errors $`k-tm`$ leaves a bounded sequence of integers. Those integers record how the indices depart from the recurrence. The proof reconstructs the slope from them and explains why the indices increase. Rational endpoints are handled separately.
 
-As a check, the slope $\sqrt{2}$ gives values $4,24,140,816,\ldots$ at indices $3,17,99,577,\ldots$. Both lists follow $a_{n+2}=6a_{n+1}-a_n$, so every error digit is zero.
+As a check, the slope $`\sqrt{2}`$ gives values $`4,24,140,816,\ldots`$ at indices $`3,17,99,577,\ldots`$. Both lists follow $`a_{n+2}=6a_{n+1}-a_n`$, so every error digit is zero.
 
 ## Reproduce the checks
 

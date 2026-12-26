@@ -5,7 +5,6 @@ or external TeX installation is required to render.
 """
 import re
 from functools import lru_cache
-from datetime import datetime, timezone
 from pathlib import Path
 
 import matplotlib as mpl
@@ -196,10 +195,13 @@ def running(c, i, total):
 
 def render():
     src = (ROOT / "paper.md").read_text(encoding="utf-8")
+    # GitHub's code-style math delimiters protect backslashes and underscores.
+    src = re.sub(r"\$`([^`\n]+)`\$", r"$\1$", src)
+    src = re.sub(r"^```math\n(.*?)\n```$", r"$$\n\1\n$$", src, flags=re.M | re.S)
     pages = src.strip().split("<!-- page -->")
     c = Canvas(str(ROOT / "paper.pdf"), pagesize=A4, invariant=1)
     c.setCreator("build_pdf.py with ReportLab and Matplotlib")
-    c.setDateFormatter(lambda *args: datetime(2026, 12, 26, tzinfo=timezone.utc).strftime("D:%Y%m%d%H%M%SZ"))
+    c.setDateFormatter(lambda *args: "D:20261226000000Z")
     c.setAuthor("OpenAI Codex (AI-generated research note)")
     c.setTitle("Recurrent subsequences of Beatty sequences")
     c.setSubject("A proposed solution to Clark Kimberling's Problem 23")
